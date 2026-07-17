@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experimental Protocol Generator | 实验方案生成器</title>
+
+<!-- SEO · GEO -->
+<meta name="description" content="Transform theoretical intuitions into testable hypotheses. A structured four-step protocol that turns armchair conjectures into rigorous, shareable research proposals for domain experts.">
+<meta name="keywords" content="hypothesis generator, experimental protocol, research proposal, falsifiability, scientific method, ER=EPR, testable predictions, 实验方案, 科研假设">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://protocol.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://protocol.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://protocol.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://protocol.psyverse.fun/">
+<meta property="og:title" content="Experimental Protocol Generator">
+<meta property="og:description" content="Turn a theoretical intuition into a testable hypothesis you can send to domain experts — in four structured steps.">
+<meta property="og:url" content="https://protocol.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experimental Protocol Generator">
+<meta name="twitter:description" content="Turn an armchair intuition into a rigorous, shareable research protocol in four steps.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0e16">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Experimental Protocol Generator",
+  "applicationCategory": "EducationApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0" },
+  "description": "Transform theoretical intuitions into testable hypotheses through a structured four-step protocol.",
+  "url": "https://protocol.psyverse.fun/",
+  "inLanguage": ["en", "zh-CN"],
+  "author": { "@type": "Person", "name": "Gewenbo", "url": "https://psyverse.fun/" },
+  "publisher": { "@type": "Organization", "name": "Psyverse", "url": "https://psyverse.fun/" }
+}
+</script>
+<!-- /SEO · GEO -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e16'/%3E%3Cpath d='M11 7h10M13 7v7.5L8.5 24a1.6 1.6 0 0 0 1.5 2.3h12a1.6 1.6 0 0 0 1.5-2.3L19 14.5V7' fill='none' stroke='%235b9dff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='20.5' r='1.6' fill='%235b9dff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+
+<style>
+:root{
+  --bg:#0a0e16;
+  --bg-2:#0e131f;
+  --panel:#111726;
+  --panel-2:#141b2c;
+  --line:rgba(120,150,200,.14);
+  --line-strong:rgba(120,150,200,.28);
+  --ink:#e7ecf5;
+  --ink-dim:#9aa6bd;
+  --ink-faint:#5f6b83;
+  --blue:#5b9dff;
+  --blue-bright:#7db4ff;
+  --blue-deep:#3a6fd0;
+  --blue-glow:rgba(91,157,255,.14);
+  --amber:#d9a441;
+  --serif:'Spectral',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --cjk:'Noto Serif SC',var(--serif);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+  background-image:
+    radial-gradient(1100px 600px at 15% -8%, rgba(91,157,255,.10), transparent 60%),
+    radial-gradient(900px 700px at 100% 0%, rgba(58,111,208,.07), transparent 55%),
+    linear-gradient(rgba(120,150,200,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,150,200,.035) 1px, transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px;
+  background-attachment:fixed;
+}
+::selection{background:rgba(91,157,255,.28);color:#fff}
+.cn{font-family:var(--cjk);font-weight:400}
+.mono{font-family:var(--mono)}
+
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+
+/* ─────────── Header ─────────── */
+header{padding:56px 0 26px}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--blue);
+  display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--blue);opacity:.6}
+.eyebrow .num{color:var(--ink-faint)}
+h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.015em;
+}
+h1 em{font-style:italic;color:var(--blue-bright)}
+h1 .cn{display:block;font-size:.5em;color:var(--ink-dim);letter-spacing:.14em;margin-top:14px;font-weight:400}
+.lede{
+  margin-top:22px;max-width:640px;font-size:clamp(15px,2.2vw,18px);
+  color:var(--ink-dim);line-height:1.7;
+}
+.lede b{color:var(--ink);font-weight:500}
+
+/* ─────────── Progress rail ─────────── */
+.rail{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(var(--bg) 62%,transparent);
+  padding:16px 0 20px;margin-top:30px;
+  backdrop-filter:blur(2px);
+}
+.rail-inner{
+  display:flex;align-items:center;gap:0;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(17,23,38,.72);padding:6px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.rail-inner::-webkit-scrollbar{display:none}
+.pnode{
+  flex:1 1 0;min-width:120px;position:relative;
+  display:flex;align-items:center;gap:11px;
+  padding:11px 14px;border-radius:10px;cursor:pointer;
+  border:none;background:transparent;color:inherit;text-align:left;
+  font-family:inherit;transition:background .2s;
+}
+.pnode:hover{background:rgba(91,157,255,.06)}
+.pnode.active{background:var(--blue-glow)}
+.pnode .dot{
+  flex:none;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  border:1.5px solid var(--line-strong);color:var(--ink-faint);
+  transition:.2s;background:var(--bg-2);
+}
+.pnode.active .dot{border-color:var(--blue);color:var(--blue-bright);box-shadow:0 0 0 4px var(--blue-glow)}
+.pnode.done .dot{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.pnode.done .dot::after{content:"✓";font-size:13px}
+.pnode.done .dot span{display:none}
+.pnode .lab{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.pnode .lab .en{font-size:12.5px;font-weight:500;color:var(--ink-dim);white-space:nowrap}
+.pnode.active .lab .en{color:var(--ink)}
+.pnode .lab .zh{font-family:var(--cjk);font-size:11px;color:var(--ink-faint);white-space:nowrap}
+
+/* ─────────── Cards / steps ─────────── */
+main{padding:8px 0 90px}
+.step{display:none;animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+.step.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 30px 70px -40px rgba(0,0,0,.8);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.5;
+}
+.step-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+.step-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--blue);border:1px solid var(--line-strong);border-radius:999px;
+  padding:5px 12px;
+}
+.step-title{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.01em}
+.step-title .cn{font-size:.62em;color:var(--ink-dim);margin-left:2px}
+.step-sub{color:var(--ink-dim);font-size:15px;margin:14px 0 6px;max-width:660px}
+
+.field{margin-top:26px}
+.field label{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:10px;
+}
+.field label .cn{font-family:var(--cjk);font-weight:400;color:var(--blue);font-size:13.5px}
+.field label .hint{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.02em;font-weight:400}
+.field .q-icon{
+  font-family:var(--mono);color:var(--blue);font-size:13px;
+  border:1px solid var(--line-strong);border-radius:6px;
+  width:22px;height:22px;display:inline-grid;place-items:center;flex:none;
+}
+input[type=text],textarea{
+  width:100%;background:var(--bg-2);color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:11px;
+  font-family:var(--sans);font-size:15.5px;font-weight:300;line-height:1.6;
+  padding:14px 16px;resize:vertical;transition:border-color .18s,box-shadow .18s,background .18s;
+}
+textarea{min-height:96px}
+input:focus,textarea:focus{
+  outline:none;border-color:var(--blue);
+  box-shadow:0 0 0 4px var(--blue-glow);background:#0c1220;
+}
+input::placeholder,textarea::placeholder{color:var(--ink-faint);opacity:.75}
+.example{
+  margin-top:9px;font-family:var(--serif);font-style:italic;font-size:13.5px;
+  color:var(--ink-faint);padding-left:14px;border-left:2px solid var(--line-strong);line-height:1.55;
+}
+.example b{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px;font-weight:500}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.chip{
+  font-family:var(--sans);font-size:13.5px;font-weight:400;
+  padding:9px 15px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--bg-2);color:var(--ink-dim);
+  transition:.16s;user-select:none;display:inline-flex;gap:7px;align-items:center;
+}
+.chip .zh{font-family:var(--cjk);font-size:12px;color:var(--ink-faint)}
+.chip:hover{border-color:var(--blue-deep);color:var(--ink)}
+.chip.sel{background:var(--blue-glow);border-color:var(--blue);color:var(--blue-bright)}
+.chip.sel .zh{color:var(--blue)}
+.chip.sel::before{content:"✓";font-family:var(--mono);font-size:11px}
+.chip-add{border-style:dashed;color:var(--ink-faint)}
+
+/* nav buttons */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:34px}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.06em;
+  padding:13px 24px;border-radius:11px;cursor:pointer;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink-dim);transition:.18s;display:inline-flex;align-items:center;gap:9px;
+}
+.btn:hover{border-color:var(--blue);color:var(--ink);background:rgba(91,157,255,.05)}
+.btn:disabled{opacity:.32;cursor:not-allowed}
+.btn-primary{
+  background:linear-gradient(180deg,var(--blue),var(--blue-deep));
+  border-color:transparent;color:#fff;font-weight:500;
+  box-shadow:0 12px 30px -12px rgba(91,157,255,.6);
+}
+.btn-primary:hover{background:linear-gradient(180deg,var(--blue-bright),var(--blue));color:#fff}
+.btn-ghost{border:none}
+.savenote{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
+.savenote b{color:var(--blue)}
+
+/* ─────────── Protocol output ─────────── */
+.doc-actions{
+  display:flex;flex-wrap:wrap;gap:12px;margin:2px 0 26px;align-items:center;
+}
+.doc-actions .spacer{flex:1}
+.doc{
+  background:#fbfaf6;color:#1a1c22;border-radius:16px;
+  padding:clamp(28px,5vw,54px);font-family:var(--serif);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9);line-height:1.6;
+  border:1px solid rgba(0,0,0,.08);
+}
+.doc .d-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  border-bottom:2px solid #1a1c22;padding-bottom:16px;margin-bottom:26px;flex-wrap:wrap;
+}
+.doc .d-brand{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:#5f6472}
+.doc .d-brand b{color:#2a4d8f;display:block;font-size:13px;letter-spacing:.14em;margin-top:5px}
+.doc .d-meta{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7a7f8c;text-align:right;line-height:1.8}
+.doc h2{font-size:clamp(23px,4.5vw,33px);font-weight:600;line-height:1.18;letter-spacing:-.01em;margin-bottom:6px;color:#12141a}
+.doc .d-claim{font-style:italic;font-size:clamp(16px,2.6vw,19px);color:#33373f;margin:14px 0 4px;
+  padding:14px 18px;background:#f0eee6;border-left:3px solid #2a4d8f;border-radius:0 8px 8px 0}
+.doc section{margin-top:26px}
+.doc .d-h{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:#2a4d8f;display:flex;align-items:center;gap:10px;margin-bottom:11px;
+}
+.doc .d-h::before{font-family:'IBM Plex Mono',monospace;color:#a9adb8;font-size:11px}
+.doc .d-h .zh{font-family:'Noto Serif SC',serif;color:#7a7f8c;letter-spacing:.04em;text-transform:none}
+.doc .d-block{margin-bottom:15px}
+.doc .d-q{font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;color:#4a4f5c;margin-bottom:2px}
+.doc .d-a{font-size:16px;color:#22252c;white-space:pre-wrap}
+.doc .d-a.empty{color:#b0b3bb;font-style:italic}
+.doc .d-fields{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.doc .d-fld{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 12px;border-radius:999px;
+  background:#e7ecf7;color:#2a4d8f;border:1px solid #cdd8ee}
+.doc .d-foot{margin-top:32px;padding-top:16px;border-top:1px solid #d8d5c8;
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8a8f9c;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.doc .d-foot a{color:#2a4d8f;text-decoration:none}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--panel-2);border:1px solid var(--blue);color:var(--ink);
+  font-family:var(--mono);font-size:13px;padding:12px 22px;border-radius:11px;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.9);opacity:0;pointer-events:none;
+  transition:.3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 44px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em}
+footer a{color:var(--ink-dim);text-decoration:none}
+footer a:hover{color:var(--blue)}
+
+@media(max-width:640px){
+  .pnode .lab{display:none}
+  .pnode{min-width:0;flex:1;justify-content:center;padding:11px 6px}
+  header{padding:40px 0 18px}
+  .nav{flex-wrap:wrap}
+  .nav .btn{flex:1;justify-content:center}
+}
+
+/* ─────────── Print ─────────── */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;background-image:none}
+  header,.rail,.nav,.doc-actions,footer,.step:not(.on),.psyverse-bar{display:none!important}
+  .wrap{max-width:none;padding:0}
+  main{padding:0}
+  .doc{box-shadow:none;border:none;border-radius:0;padding:0;color:#000;background:#fff}
+  .doc .d-claim{background:#f4f2ea}
+  .doc .d-fld{background:#eef1f8}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><span>Psyverse Instrument</span><span class="num">/ 01</span></div>
+  <h1>Experimental <em>Protocol</em> Generator
+    <span class="cn">实 验 方 案 生 成 器</span>
+  </h1>
+  <p class="lede">Every discovery begins as an intuition. This instrument walks a hunch through four disciplined stages — conjecture, prediction, signature, and collaboration — until it becomes a <b>testable hypothesis</b> you can hand to a domain expert. Turn armchair speculation into a rigorous, shareable research proposal.</p>
+</header>
+</div>
+
+<div class="rail">
+  <div class="wrap">
+    <div class="rail-inner" id="rail"></div>
+  </div>
+</div>
+
+<div class="wrap">
+<main id="main">
+
+  <!-- STEP 1 -->
+  <section class="step" data-step="0">
+    <div class="card">
+      <div class="step-head">
+        <span class="step-tag">Step 01</span>
+        <h2 class="step-title">State the Conjecture <span class="cn">陈述猜想</span></h2>
+      </div>
+      <p class="step-sub">Name the leap your mind just made. A conjecture is a claim bold enough to be wrong — write it so a stranger could disagree with it.</p>
+
+      <div class="field">
+        <label for="f_title">Working title <span class="cn">（工作标题）</span><span class="hint">— a short handle</span></label>
+        <input type="text" id="f_title" data-k="title" placeholder="e.g. ER=EPR as a single phenomenon">
+      </div>
+
+      <div class="field">
+        <label for="f_claim"><span class="q-icon">!</span>The core claim <span class="cn">（核心主张）</span></label>
+        <textarea id="f_claim" data-k="claim" placeholder="State it as a falsifiable proposition. If X, then Y follows…"></textarea>
+        <div class="example"><b>Example</b>If ER=EPR is true, quantum entanglement and traversable wormholes are two descriptions of one physical phenomenon — the same object seen in two mathematical languages.</div>
+      </div>
+    </div>
+    <div class="nav">
+      <span class="savenote" id="savenote">Auto-saved to this browser · <b>本地自动保存</b></span>
+      <button class="btn btn-primary" data-go="1">Derive predictions →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="1">
+    <div class="card">
+      <div class="step-head">
+        <span class="step-tag">Step 02</span>
+        <h2 class="step-title">Derive Predictions <span class="cn">推导预测</span></h2>
+      </div>
+      <p class="step-sub">A claim earns its keep by sticking its neck out. Force it to commit — what does the world look like if it's right, and what would it forbid?</p>
+
+      <div class="field">
+        <label for="f_should"><span class="q-icon">?</span>If this is true, what <em>should</em> we observe? <span class="cn">（应当观测到什么）</span></label>
+        <textarea id="f_should" data-k="should" placeholder="Concrete, positive consequences that would follow…"></textarea>
+      </div>
+      <div class="field">
+        <label for="f_shouldnot"><span class="q-icon">✕</span>What should we <em>not</em> observe? <span class="cn">（不应观测到什么）</span></label>
+        <textarea id="f_shouldnot" data-k="shouldnot" placeholder="What the claim forbids — the observation that would kill it…"></textarea>
+      </div>
+      <div class="field">
+        <label for="f_existing"><span class="q-icon">≈</span>What existing data already supports or contradicts it? <span class="cn">（现有证据）</span></label>
+        <textarea id="f_existing" data-k="existing" placeholder="Known results, anomalies, or tensions in the current literature…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" data-go="0">← Back</button>
+      <button class="btn btn-primary" data-go="2">Find signatures →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="2">
+    <div class="card">
+      <div class="step-head">
+        <span class="step-tag">Step 03</span>
+        <h2 class="step-title">Identify Observable Signatures <span class="cn">识别可观测特征</span></h2>
+      </div>
+      <p class="step-sub">Predictions become experiments when they leave a trace. Pin down the measurement, the machine, and the scale where the difference would show up.</p>
+
+      <div class="field">
+        <label for="f_measure"><span class="q-icon">◎</span>What measurement distinguishes this from the alternatives? <span class="cn">（判别性测量）</span></label>
+        <textarea id="f_measure" data-k="measure" placeholder="The observable whose value differs between your claim and its rivals…"></textarea>
+      </div>
+      <div class="field">
+        <label for="f_tech"><span class="q-icon">⚙</span>What technology or apparatus would be needed? <span class="cn">（所需技术）</span></label>
+        <textarea id="f_tech" data-k="tech" placeholder="Instruments, sensitivity, or capability the test requires — existing or not-yet-built…"></textarea>
+      </div>
+      <div class="field">
+        <label for="f_scale"><span class="q-icon">⟷</span>What scale is relevant — energy, distance, time? <span class="cn">（相关尺度）</span></label>
+        <textarea id="f_scale" data-k="scale" placeholder="Orders of magnitude: energies, lengths, timescales where the effect lives…"></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" data-go="1">← Back</button>
+      <button class="btn btn-primary" data-go="3">Find collaborators →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="3">
+    <div class="card">
+      <div class="step-head">
+        <span class="step-tag">Step 04</span>
+        <h2 class="step-title">Find Collaborators <span class="cn">寻找合作者</span></h2>
+      </div>
+      <p class="step-sub">No one tests a cross-disciplinary claim alone. Mark the fields it touches and the expertise it demands, so the right people know it's a letter meant for them.</p>
+
+      <div class="field">
+        <label>Which fields need to be involved? <span class="cn">（涉及领域）</span><span class="hint">— select all that apply</span></label>
+        <div class="chips" id="fieldChips"></div>
+      </div>
+      <div class="field">
+        <label for="f_expertise"><span class="q-icon">✦</span>What kind of expertise is required? <span class="cn">（所需专长）</span></label>
+        <textarea id="f_expertise" data-k="expertise" placeholder="Specific techniques, instruments, or theoretical background a collaborator must bring…"></textarea>
+      </div>
+      <div class="field">
+        <label for="f_author">Your name or contact <span class="cn">（署名 / 联系方式）</span><span class="hint">— optional, appears on the document</span></label>
+        <input type="text" id="f_author" data-k="author" placeholder="e.g. Ge Wenbo · gewenbo84@gmail.com">
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn" data-go="2">← Back</button>
+      <button class="btn btn-primary" data-go="4">Generate protocol →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 · OUTPUT -->
+  <section class="step" data-step="4">
+    <div class="doc-actions">
+      <button class="btn" data-go="3">← Edit</button>
+      <span class="spacer"></span>
+      <button class="btn" id="btnLink">⛓ Copy shareable link</button>
+      <button class="btn" id="btnMd">⌘ Copy as Markdown</button>
+      <button class="btn btn-primary" id="btnPdf">↓ Download PDF</button>
+    </div>
+    <article class="doc" id="doc"><!-- rendered --></article>
+    <div class="nav">
+      <button class="btn btn-ghost" id="btnReset">Start a new protocol</button>
+      <span class="savenote">A one-page proposal, ready to send · <b>可发送的一页方案</b></span>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="wrap">
+<footer>
+  <span>© 2026 · Experimental Protocol Generator · <span class="cn">实验方案生成器</span></span>
+  <span><a href="https://psyverse.fun">psyverse.fun</a> · <a href="https://github.com/gewenbo888/hypothesis-protocol">source</a></span>
+</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+var STEPS=[
+  {en:"Conjecture",zh:"猜想"},
+  {en:"Predictions",zh:"预测"},
+  {en:"Signatures",zh:"特征"},
+  {en:"Collaborators",zh:"合作者"},
+  {en:"Protocol",zh:"方案"}
+];
+var FIELDS=[
+  ["Physics","物理"],["Mathematics","数学"],["Computer Science","计算机"],
+  ["Neuroscience","神经科学"],["Quantum Information","量子信息"],["Cosmology","宇宙学"],
+  ["Chemistry","化学"],["Biology","生物学"],["Materials","材料"],
+  ["Philosophy","哲学"],["Engineering","工程"],["Data / Statistics","数据统计"]
+];
+
+var LS="hpg.v1";
+var state={fields:[]};
+var cur=0;
+
+/* ---------- persistence ---------- */
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function load(){
+  // URL hash takes priority (shared link)
+  var h=location.hash.replace(/^#p=/,"");
+  if(h){var d=decode(h);if(d){state=d;return true;}}
+  try{var s=localStorage.getItem(LS);if(s){state=JSON.parse(s)||{};}}catch(e){}
+  if(!state.fields)state.fields=[];
+  return false;
+}
+function encode(o){
+  try{return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  catch(e){return "";}
+}
+function decode(s){
+  try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))));}
+  catch(e){return null;}
+}
+
+/* ---------- rail ---------- */
+function buildRail(){
+  var r=document.getElementById('rail');r.innerHTML='';
+  STEPS.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.className='pnode';b.dataset.i=i;
+    b.innerHTML='<span class="dot"><span>'+(i+1)+'</span></span>'+
+      '<span class="lab"><span class="en">'+s.en+'</span><span class="zh">'+s.zh+'</span></span>';
+    b.addEventListener('click',function(){go(i);});
+    r.appendChild(b);
+  });
+}
+function paintRail(){
+  document.querySelectorAll('.pnode').forEach(function(n){
+    var i=+n.dataset.i;
+    n.classList.toggle('active',i===cur);
+    n.classList.toggle('done',i<cur);
+  });
+}
+
+/* ---------- navigation ---------- */
+function go(i){
+  if(i<0||i>4)return;
+  cur=i;
+  document.querySelectorAll('.step').forEach(function(s){
+    s.classList.toggle('on',+s.dataset.step===i);
+  });
+  paintRail();
+  if(i===4)render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- fields / chips ---------- */
+function buildChips(){
+  var c=document.getElementById('fieldChips');c.innerHTML='';
+  FIELDS.forEach(function(f){
+    var el=document.createElement('button');
+    el.className='chip'+(state.fields.indexOf(f[0])>=0?' sel':'');
+    el.innerHTML=f[0]+' <span class="zh">'+f[1]+'</span>';
+    el.addEventListener('click',function(){
+      var k=f[0],idx=state.fields.indexOf(k);
+      if(idx>=0)state.fields.splice(idx,1);else state.fields.push(k);
+      el.classList.toggle('sel');save();
+    });
+    c.appendChild(el);
+  });
+  var add=document.createElement('button');
+  add.className='chip chip-add';add.textContent='+ Add field';
+  add.addEventListener('click',function(){
+    var v=prompt('Add a field / 添加领域');
+    if(v){v=v.trim();if(v&&state.fields.indexOf(v)<0){state.fields.push(v);buildChips();save();}}
+  });
+  c.appendChild(add);
+}
+
+/* ---------- inputs ---------- */
+function bindInputs(){
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    if(state[el.dataset.k]!=null)el.value=state[el.dataset.k];
+    el.addEventListener('input',function(){
+      state[el.dataset.k]=el.value;save();
+      var n=document.getElementById('savenote');
+      if(n){n.innerHTML='Saved · <b>已保存</b>';clearTimeout(n._t);
+        n._t=setTimeout(function(){n.innerHTML='Auto-saved to this browser · <b>本地自动保存</b>';},1200);}
+    });
+  });
+}
+
+/* ---------- render protocol ---------- */
+function esc(s){return (s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function ans(v){return v&&v.trim()?'<div class="d-a">'+esc(v.trim())+'</div>':'<div class="d-a empty">— not yet specified</div>';}
+
+function pad(n){return n<10?'0'+n:''+n;}
+function refCode(){
+  // deterministic short code from title so a shared doc keeps its id
+  var s=(state.title||'')+(state.claim||''),h=0;
+  for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}
+  return 'HPG-'+('000000'+(h%1000000)).slice(-6);
+}
+
+function render(){
+  var d=document.getElementById('doc');
+  var title=state.title&&state.title.trim()?esc(state.title.trim()):'Untitled Conjecture';
+  var fields=(state.fields||[]);
+  var author=state.author&&state.author.trim()?esc(state.author.trim()):'';
+  var html='';
+  html+='<div class="d-top">'+
+    '<div class="d-brand">Hypothesis Protocol<b>实验方案 · 一页提案</b></div>'+
+    '<div class="d-meta">REF '+refCode()+'<br>'+STAMP+'<br>protocol.psyverse.fun</div>'+
+  '</div>';
+  html+='<h2>'+title+'</h2>';
+  html+='<div class="d-claim">'+(state.claim&&state.claim.trim()?esc(state.claim.trim()):'No conjecture stated yet.')+'</div>';
+
+  html+='<section><div class="d-h" data-n="01">01 · The Conjecture <span class="zh">陈述猜想</span></div>'+
+    '<div class="d-block"><div class="d-q">Core claim</div>'+ans(state.claim)+'</div></section>';
+
+  html+='<section><div class="d-h" data-n="02">02 · Predictions <span class="zh">推导预测</span></div>'+
+    '<div class="d-block"><div class="d-q">Should observe if true</div>'+ans(state.should)+'</div>'+
+    '<div class="d-block"><div class="d-q">Should NOT observe</div>'+ans(state.shouldnot)+'</div>'+
+    '<div class="d-block"><div class="d-q">Existing supporting / contradicting data</div>'+ans(state.existing)+'</div></section>';
+
+  html+='<section><div class="d-h" data-n="03">03 · Observable Signatures <span class="zh">可观测特征</span></div>'+
+    '<div class="d-block"><div class="d-q">Distinguishing measurement</div>'+ans(state.measure)+'</div>'+
+    '<div class="d-block"><div class="d-q">Technology / apparatus required</div>'+ans(state.tech)+'</div>'+
+    '<div class="d-block"><div class="d-q">Relevant scale (energy · distance · time)</div>'+ans(state.scale)+'</div></section>';
+
+  html+='<section><div class="d-h" data-n="04">04 · Collaboration <span class="zh">寻找合作者</span></div>';
+  html+='<div class="d-block"><div class="d-q">Fields involved</div>';
+  html+= fields.length?'<div class="d-fields">'+fields.map(function(f){return '<span class="d-fld">'+esc(f)+'</span>';}).join('')+'</div>':'<div class="d-a empty">— none selected</div>';
+  html+='</div>';
+  html+='<div class="d-block"><div class="d-q">Expertise required</div>'+ans(state.expertise)+'</div></section>';
+
+  html+='<div class="d-foot"><span>'+(author?'Proposed by '+author:'Psyverse · Experimental Protocol Generator')+'</span>'+
+    '<span><a href="https://protocol.psyverse.fun">protocol.psyverse.fun</a> · turn intuition into hypothesis</span></div>';
+  d.innerHTML=html;
+}
+
+/* deterministic stamp so print & share stay stable (no live clock) */
+var STAMP=(function(){
+  if(state && state._stamp) return state._stamp;
+  return 'DRAFT';
+})();
+
+/* ---------- markdown export ---------- */
+function toMarkdown(){
+  var L=[];
+  L.push('# '+(state.title||'Untitled Conjecture'));
+  L.push('');L.push('> '+(state.claim||'—'));L.push('');
+  L.push('**Reference:** '+refCode()+'  ');
+  if(state.author)L.push('**Proposed by:** '+state.author+'  ');
+  L.push('');
+  L.push('## 01 · The Conjecture (陈述猜想)');
+  L.push(state.claim||'—');L.push('');
+  L.push('## 02 · Predictions (推导预测)');
+  L.push('**Should observe if true:** '+(state.should||'—'));
+  L.push('');L.push('**Should NOT observe:** '+(state.shouldnot||'—'));
+  L.push('');L.push('**Existing supporting / contradicting data:** '+(state.existing||'—'));L.push('');
+  L.push('## 03 · Observable Signatures (识别可观测特征)');
+  L.push('**Distinguishing measurement:** '+(state.measure||'—'));
+  L.push('');L.push('**Technology / apparatus required:** '+(state.tech||'—'));
+  L.push('');L.push('**Relevant scale (energy · distance · time):** '+(state.scale||'—'));L.push('');
+  L.push('## 04 · Collaboration (寻找合作者)');
+  L.push('**Fields involved:** '+((state.fields||[]).join(', ')||'—'));
+  L.push('');L.push('**Expertise required:** '+(state.expertise||'—'));L.push('');
+  L.push('---');L.push('_Generated with the Experimental Protocol Generator · protocol.psyverse.fun_');
+  return L.join('\n');
+}
+
+/* ---------- toast ---------- */
+var toastEl=document.getElementById('toast');
+function toast(msg){
+  toastEl.textContent=msg;toastEl.classList.add('show');
+  clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove('show');},2200);
+}
+function copy(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(msg);},function(){fallbackCopy(text,msg);});
+  }else fallbackCopy(text,msg);
+}
+function fallbackCopy(text,msg){
+  var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.top='-9999px';
+  document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(msg);}catch(e){toast('Copy failed');}
+  document.body.removeChild(t);
+}
+
+/* ---------- wire up ---------- */
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click',function(){go(+b.dataset.go);});
+});
+document.getElementById('btnLink').addEventListener('click',function(){
+  var url=location.origin+location.pathname+'#p='+encode(state);
+  copy(url,'Shareable link copied · 链接已复制');
+  try{history.replaceState(null,'','#p='+encode(state));}catch(e){}
+});
+document.getElementById('btnMd').addEventListener('click',function(){
+  copy(toMarkdown(),'Markdown copied · Markdown 已复制');
+});
+document.getElementById('btnPdf').addEventListener('click',function(){window.print();});
+document.getElementById('btnReset').addEventListener('click',function(){
+  if(confirm('Clear this protocol and start a new one? / 清空并重新开始？')){
+    state={fields:[]};save();try{history.replaceState(null,'','#');}catch(e){}
+    document.querySelectorAll('[data-k]').forEach(function(el){el.value='';});
+    buildChips();go(0);
+  }
+});
+
+/* ---------- init ---------- */
+var shared=load();
+buildRail();buildChips();bindInputs();
+paintRail();
+if(shared){go(4);toast('Loaded a shared protocol · 已载入分享方案');}
+else go(0);
+
+})();
+</script>
+</body>
+</html>
